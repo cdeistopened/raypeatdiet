@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Riso Notebook palette — shared family with raypeat.wiki */
+  --color-paper: #fbf7e8;
+  --color-paper-2: #f3eeda;
+  --color-paper-3: #ebe5cc;
+  --color-ink: #15181e;
+  --color-ink-2: #2c3038;
+  --color-ink-3: #6a6e78;
+  --color-yellow: #f0c742;
+  --color-red: #e63946;
+  --color-navy: #1d3557;
+  --color-teal: #0d9488;
+  --color-violet: #7c3aed;
+  --color-orange: #c2410c;
+  --color-grey: #6a6e78;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-hard: 3px 3px 0 0 var(--color-ink);
+  --shadow-hard-lg: 5px 5px 0 0 var(--color-ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    background-image: radial-gradient(circle, var(--color-ink) 0.6px, transparent 0.6px);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .shadow-hard-sm { box-shadow: var(--shadow-hard-sm); }
+  .shadow-hard { box-shadow: var(--shadow-hard); }
+  .shadow-hard-lg { box-shadow: var(--shadow-hard-lg); }
+
+  .dotted-rule {
+    background-image: linear-gradient(to right, var(--color-ink) 40%, transparent 0%);
+    background-position: bottom;
+    background-size: 8px 2px;
+    background-repeat: repeat-x;
+  }
+
+  .squiggle-underline {
+    text-decoration: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' width='40' height='6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3 T30 3 T40 3' fill='none' stroke='%23e63946' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 20px 6px;
+    padding-bottom: 4px;
+  }
+
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
