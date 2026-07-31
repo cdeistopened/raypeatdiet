@@ -5,9 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-const VAULT_RECIPES = path.resolve(
-  "/Users/charliedeist/Root/Creative Intelligence Agency/skill-stack/wiki/Ray Peat/vault/recipes"
-);
+// Relative to this file, so the script survives the directory being moved.
+// (It has already broken twice on an absolute path: once in the 2026-07-18
+// skill-stack→corpus reorg, once in the 2026-07-29 sites/ consolidation.)
+const VAULT_RECIPES = path.resolve(import.meta.dirname, "../../../vault/recipes");
 const OUT_DIR = path.resolve(import.meta.dirname, "../src/data");
 
 // Confirmed wiki slug -> category path (from a direct vault filesystem check, 2026-07-03).
@@ -232,6 +233,10 @@ function cleanCredit(credit) {
   return trimmed.replace(/,\s*(?:serves?|yields?|about|approx\.?)?\s*~?[\d½¼¾].*/i, "").trim();
 }
 
+// Bold-prefixed lines that matched no card, reported at the end of the build so a
+// multi-recipe cross-reference never disappears without the build saying so.
+const skipped = [];
+
 function cleanInline(text) {
   return text
     .replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, (_, slug) => slug.split("/").pop())
@@ -256,8 +261,16 @@ function parseRecipeCards(body, { pageSlug, defaultCategory, tier, hub, hubUrl }
     if (SKIP_HEADINGS.has(heading)) return;
 
     // Match "- **Title** (credit) — description" or "1. **Title** — description" or "**Title** (credit) — description"
-    const m = text.match(/^(?:[-*]|\d+\.)?\s*\*\*(.+?)\*\*\s*(\(([^)]+)\))?\s*[—-]\s*(.+)$/s);
-    if (!m) return;
+    // The title is [^*]+, not a lazy .+?, so it cannot run past its own closing **.
+    // A cross-reference line like "- **A** and **B** — desc" names two recipes documented
+    // elsewhere under their own hub ids. A lazy title backtracked across the middle "** and **"
+    // and emitted one card literally titled 'A** and **B', which the live index still shows.
+    // Those lines are now skipped rather than mangled; the real recipes come from their hubs.
+    const m = text.match(/^(?:[-*]|\d+\.)?\s*\*\*([^*]+)\*\*\s*(\(([^)]+)\))?\s*[—-]\s*(.+)$/s);
+    if (!m) {
+      if (/^(?:[-*]|\d+\.)?\s*\*\*/.test(text)) skipped.push(text.slice(0, 90));
+      return;
+    }
     const title = m[1].trim();
     const credit = cleanCredit(m[3]?.trim());
     const desc = m[4].trim();
@@ -423,6 +436,10 @@ function main() {
   const byTier = {};
   for (const r of recipes) byTier[r.tier] = (byTier[r.tier] || 0) + 1;
   console.log("By tier:", byTier);
+  if (skipped.length) {
+    console.log(`\nSkipped ${skipped.length} bold lines that are not single recipe entries:`);
+    for (const s of skipped) console.log(`  - ${s}`);
+  }
 }
 
 main();

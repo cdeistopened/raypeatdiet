@@ -128,14 +128,6 @@
     "parentPage": "gelatin-desserts-and-gummies"
   },
   {
-    "id": "gelatin-desserts-and-gummies--peaty-gelatin-flan-and-haytali",
-    "title": "Peaty Gelatin Flan** and **Haytali",
-    "blurb": "both fuller custard-forward variants, documented in full at recipeats-full-index.",
-    "category": "desserts",
-    "tier": "community",
-    "parentPage": "gelatin-desserts-and-gummies"
-  },
-  {
     "id": "gelatin-desserts-and-gummies--the-gelatin-diaries",
     "title": "\"The Gelatin Diaries\"",
     "blurb": "a whole line of recipes reworking mid-century American gelatin-mold desserts (the Jell-O-salad genre) with unflavored gelatin and fruit juice instead of flavored gelatin mix: Crimson Crystal Dessert, 7-Up Salad, Peachy Berry Mold, Coconut Mounds, Ring Around the Fruit, Ruby Cranberry Ring, and similar named molds.",
@@ -218,30 +210,6 @@
     "parentPage": "community-ice-cream-variants"
   },
   {
-    "id": "community-ice-cream-variants--van-leeuwen-and-mcconnell-s",
-    "title": "Van Leeuwen** and **McConnell's",
-    "blurb": "both noted for egg-yolk-based custard bases rather than gum-based thickening.",
-    "category": "ice-cream",
-    "tier": "community",
-    "parentPage": "community-ice-cream-variants"
-  },
-  {
-    "id": "community-ice-cream-variants--blue-bunny-all-natural-vanilla-and-breyers-vanilla-french-vanilla-specifically",
-    "title": "Blue Bunny \"All Natural\" vanilla** and **Breyers vanilla/French vanilla specifically",
-    "blurb": "flagged as the clean exceptions within otherwise gum-laden product lines; the rest of each brand's lineup is not equivalent.",
-    "category": "ice-cream",
-    "tier": "community",
-    "parentPage": "community-ice-cream-variants"
-  },
-  {
-    "id": "community-ice-cream-variants--alden-s-and-jeni-s",
-    "title": "Alden's** and **Jeni's",
-    "blurb": "also named in community roundups as carrageenan-free.",
-    "category": "ice-cream",
-    "tier": "community",
-    "parentPage": "community-ice-cream-variants"
-  },
-  {
     "id": "mains-and-liver-prep--sweet-sour-danny-roddy-feet",
     "title": "Sweet & Sour Danny Roddy Feet",
     "blurb": "chicken feet pressure-cooked until tender, sautéed in beef tallow with black pepper, chili flake, and clove, finished in a rice-vinegar and lime-marmalade glaze.",
@@ -259,40 +227,6 @@
     "tier": "community",
     "contributor": "Thermobolic",
     "contributorUrl": "https://x.com/Thermobolic",
-    "parentPage": "mains-and-liver-prep"
-  },
-  {
-    "id": "mains-and-liver-prep--anabology-dinner-and-organic-beef-burger",
-    "title": "Anabology Dinner** and **Organic Beef Burger",
-    "blurb": "ground beef fried in butter or coconut oil with nixtamalized corn chips and A2 cheddar; and a straightforward sourdough-bun burger, respectively.",
-    "category": "mains",
-    "tier": "community",
-    "parentPage": "mains-and-liver-prep"
-  },
-  {
-    "id": "mains-and-liver-prep--slow-cooked-beef-shank-with-gelatin-gravy-and-bioenergetic-burger-patties",
-    "title": "Slow-Cooked Beef Shank with Gelatin Gravy** and **Bioenergetic Burger Patties",
-    "blurb": "see recipeats-full-index.",
-    "category": "mains",
-    "tier": "community",
-    "contributor": "Georgi Dinkov (Haidut)",
-    "contributorUrl": "https://www.functionalps.com",
-    "parentPage": "mains-and-liver-prep"
-  },
-  {
-    "id": "mains-and-liver-prep--butter-chicken-with-vegetables-and-sweet-paprika-cod",
-    "title": "Butter Chicken with Vegetables** and **Sweet Paprika Cod",
-    "blurb": "both fully documented on slimbirdy-full-index, not on ReciPeats where they were originally (mis)flagged.",
-    "category": "mains",
-    "tier": "community",
-    "parentPage": "mains-and-liver-prep"
-  },
-  {
-    "id": "mains-and-liver-prep--winter-beef-stew-meatloaf-with-sun-dried-tomatoes-chicken-fricassee-and-calves-l",
-    "title": "Winter Beef Stew**, **Meatloaf with Sun-Dried Tomatoes**, **Chicken Fricassee**, and **Calves Liver Gravy",
-    "blurb": "all on contra-diet-full-index.",
-    "category": "mains",
-    "tier": "community",
     "parentPage": "mains-and-liver-prep"
   },
   {
@@ -640,16 +574,6 @@
     "category": "breakfast",
     "tier": "source-index",
     "contributor": "Metabolic Supremacy",
-    "sourceHub": "ReciPeats",
-    "sourceUrl": "https://recipeats.org",
-    "parentPage": "sources-recipeats-full-index"
-  },
-  {
-    "id": "sources-recipeats-full-index--raw-egg-nationalist-omelette-and-raw-egg-nationalist-scrambled-eggs",
-    "title": "Raw Egg Nationalist Omelette** and **Raw Egg Nationalist Scrambled Eggs",
-    "blurb": "straightforward technique pages: whisked eggs in foaming butter, folded (omelette) or gently curded (scrambled), fillings optional.",
-    "category": "breakfast",
-    "tier": "source-index",
     "sourceHub": "ReciPeats",
     "sourceUrl": "https://recipeats.org",
     "parentPage": "sources-recipeats-full-index"
