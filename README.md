@@ -37,8 +37,13 @@ Vercel, project `raypeatdiet` (`.vercel/project.json`), from GitHub `cdeistopene
 Production domain `raypeatdiet.com` is registered at Namecheap but **NXDOMAIN** — no A/CNAME record
 exists. Connecting it is a Namecheap-side manual step, then adding the domain in Vercel.
 
-⚠️ **This directory is not a git repository** — there is no `.git` here and no clone of
-`cdeistopened/raypeatdiet` anywhere on this machine, so the push-to-deploy path above is currently
-severed. Re-establish the remote before expecting a local change to reach production.
+**Git linkage restored 2026-07-30.** This directory is a working copy of
+`cdeistopened/raypeatdiet` again, with its original history intact — `git push origin main` from
+here reaches production.
+
+It was severed in the 2026-07-18 skill-stack → corpus reorg, which copied the source files here but
+left the `.git` behind at `skill-stack/wiki/Ray Peat/diet-site/`. That directory now holds only
+build leftovers and a `.git-ORPHANED-DO-NOT-USE` (renamed because its working tree was empty — a
+commit made there would have registered every file as deleted). Safe to delete.
 
 Full state of both Ray Peat web properties: [`../README.md`](../README.md).
