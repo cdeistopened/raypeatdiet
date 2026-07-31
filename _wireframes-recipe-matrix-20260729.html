@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe matrix — wireframe</title>
+<style>
+:root{
+  --paper:#F0EFEA; --ink:#1E1E1E; --ochre:#B8811F; --mute:#8a8780;
+  --tint:#F6EBD6; --ghost:#EFEEE9; --hair:#d8d5cc;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased;padding:26px 20px 64px}
+.wrap{max-width:1200px;margin:0 auto}
+.wfnote{font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:.03em;color:#6b6862;
+  border:1px dashed #c9c6bd;padding:9px 11px;margin:0 0 26px;background:#fbfaf7}
+.wfnote b{color:var(--ochre)}
+h1{font-size:clamp(40px,6.4vw,68px);line-height:.93;letter-spacing:-.03em;margin:0 0 13px;font-weight:800}
+.sub{font-size:clamp(17px,2vw,20px);line-height:1.35;color:#3a3833;margin:0 0 24px;max-width:36ch}
+.rule{border:0;border-top:1.5px solid var(--ink);margin:0 0 13px}
+.meta{font-family:var(--mono);font-size:12.5px;color:#4a4842;display:flex;gap:24px;flex-wrap:wrap;margin:0 0 22px}
+.meta .lbl{color:var(--mute)}
+.meta b{color:var(--ink)}
+.controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 20px}
+.ctlLabel{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button{font-family:var(--mono);font-size:13px;padding:7px 13px;background:transparent;
+  border:1.5px solid var(--ink);cursor:pointer;color:var(--ink);line-height:1}
+.seg button[aria-pressed=true]{background:var(--ink);color:#FAF6EF}
+.spacer{flex:1}
+.cook{font-family:var(--mono);font-size:13.5px;font-weight:600;background:var(--ochre);color:#fff;
+  border:0;padding:11px 18px;cursor:pointer}
+.cook:hover{background:#a3711a}
+.stagebar{display:none;align-items:center;gap:13px;background:var(--tint);
+  border:1.5px solid var(--ink);padding:12px 15px;margin:0 0 19px}
+.stagebar.on{display:flex}
+.stageCount{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:#5d5a52;white-space:nowrap}
+.stageName{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.navbtn{font-family:var(--mono);font-size:12.5px;padding:7px 14px;background:#fbfaf7;
+  border:1.5px solid var(--ink);cursor:pointer;color:var(--ink)}
+.navbtn:hover{background:#fff}
+.timer{font-family:var(--mono);font-size:26px;font-weight:600;margin-left:auto}
+.matrix{border:1.5px solid var(--ink);background:#fff;overflow-x:auto}
+.setup{background:var(--ink);color:#EDEAE2;font-family:var(--mono);font-size:12.5px;
+  letter-spacing:.13em;text-align:center;padding:11px 8px;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:820px}
+td{border:1px solid var(--hair);vertical-align:top;padding:0}
+td.empty{background:#fff;border-color:transparent}
+.ing{width:30%;padding:11px 13px;font-size:14.5px;line-height:1.3;background:#fff;transition:background .18s}
+.ing .q{font-family:var(--mono);font-weight:700;font-size:13.5px}
+.ing .n{color:var(--mute);font-size:13.5px}
+.ing.lit{background:var(--tint)}
+.ing.spent{color:#aaa7a0}
+.ing.spent .q,.ing.spent .n{color:#aaa7a0}
+.cell{text-align:center;padding:15px 10px;font-size:14.5px;line-height:1.28;background:var(--ghost);color:#4a4842}
+.cell .cn{display:block;font-weight:600;color:#3a3833}
+.cell .cd{display:block;font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:5px}
+.cell.done{background:#fff}
+.cell.done .cn,.cell.done .cd{color:#c9c6bd}
+.cell.active{background:var(--ochre)}
+.cell.active .cn{color:#fff}
+.cell.active .cd{color:#f4e3c4}
+.legend{font-family:var(--mono);font-size:11px;color:var(--mute);margin:13px 0 0;display:flex;gap:20px;flex-wrap:wrap}
+.sw{display:inline-block;width:11px;height:11px;border:1px solid #cfccc3;margin-right:6px;vertical-align:-1px}
+.note{font-family:var(--mono);font-size:11.5px;color:#6b6862;line-height:1.7;margin:24px 0 0;
+  border-top:1px solid var(--hair);padding-top:14px}
+.note b{color:var(--ink)}
+code{background:#e9e7e0;padding:1px 4px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="wfnote"><b>WIREFRAME · raypeatdiet.com recipe page.</b> Every quantity is yours, verbatim
+  from <code>Personal/Vitality/peat-family-recipes-20260503.md</code>. <b>The stage breakdown is a
+  faithful parse of your own method sentence</b> — "Brown beef in butter in batches. Set aside. Sauté
+  onion. Add beef back, broth, salt. Simmer covered 90 min. Add carrots + potatoes, simmer 30 min
+  more" — which already encodes the stages, in order, with durations. Gelatin is promoted from the
+  method line to an ingredient row. System fonts stand in for the wiki's Space Grotesk / Inter /
+  IBM Plex Mono.<br>
+  Try: <b>serves</b> and <b>units</b>, then <b>Start cooking</b> → Next.</p>
+
+  <h1>Beef Stew with Potatoes</h1>
+  <p class="sub">Chuck browned in butter, bone broth, root vegetables — thickened with gelatin, not flour.</p>
+
+  <hr class="rule">
+  <div class="meta">
+    <span><span class="lbl">Active</span> <b>25 min</b></span>
+    <span><span class="lbl">Total</span> <b>2 hr 30 min</b></span>
+    <span><span class="lbl">Vessel</span> <b>Heavy pot or Dutch oven</b></span>
+  </div>
+
+  <div class="controls">
+    <span class="ctlLabel">SERVES</span>
+    <div class="seg" id="segServes">
+      <button data-s="2">2</button><button data-s="4" aria-pressed="true">4</button><button data-s="6">6</button>
+    </div>
+    <span class="ctlLabel" style="margin-left:12px">UNITS</span>
+    <div class="seg" id="segUnits">
+      <button data-u="us" aria-pressed="true">US</button><button data-u="metric">Metric</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="cook" id="btnCook">Start cooking</button>
+  </div>
+
+  <div class="stagebar" id="stagebar">
+    <span class="stageCount" id="stageCount"></span>
+    <span class="stageName" id="stageName"></span>
+    <button class="navbtn" id="btnBack">Back</button>
+    <button class="navbtn" id="btnNext">Next</button>
+    <button class="navbtn" id="btnExit">Exit</button>
+    <span class="timer" id="timer">0:00</span>
+  </div>
+
+  <div class="matrix">
+    <div class="setup" id="setup"></div>
+    <table><tbody id="grid"></tbody></table>
+  </div>
+
+  <p class="legend">
+    <span><span class="sw" style="background:#F6EBD6"></span>goes in now</span>
+    <span><span class="sw" style="background:#B8811F;border-color:#B8811F"></span>active stage</span>
+    <span><span class="sw" style="background:#EFEEE9"></span>ahead</span>
+    <span><span class="sw" style="background:#fff"></span>done</span>
+  </p>
+
+  <p class="note">
+    <b>The grammar this format imposes — worth knowing before we commit.</b> Reading the original
+    closely: every stage owns a <b>contiguous band of ingredients that enter at that stage</b>, the
+    bands are disjoint, and together they partition the ingredient list in order. That is why its
+    labels are compound — "fry, then crush", "scrape, lid on, simmer", "ladle · garnish · serve".
+    A stage that introduces nothing new gets absorbed into the previous label rather than taking a
+    column.<br><br>
+    <b>Two consequences.</b> The ingredient list must be <b>ordered by first use</b>, never by type or
+    amount — so the printed list becomes a function of the method. And the format <b>flatters
+    progressive cooking</b> (stews, braises, soups, broths) and goes thin on assemblies and bakes,
+    where everything enters at once. That is a selection criterion, not a bug: not every recipe should
+    get this treatment.<br><br>
+    <b>The encouraging part.</b> Your recipe file already carries quantities as a list and stages as
+    an ordered method sentence. The only genuinely new data is the <code>enters</code> mapping, and it
+    falls out of parsing that sentence — which is why this looks like an automatable pass rather than
+    a re-authoring job.
+  </p>
+</div>
+
+<script>
+/* The data model the format requires. `enters` is the novel field —
+   which ingredients FIRST appear at this stage. Bands must be in order. */
+const RECIPE = {
+  baseServes: 4,
+  setup: "Brown in a heavy pot over medium-high — work in batches, don't crowd it",
+  ingredients: [
+    {id:"fat",    qty:2, unit:"tbsp", metric:{q:28,u:"g"},  item:"butter or coconut oil", note:"not olive oil — it burns"},
+    {id:"beef",   qty:2, unit:"lb",   metric:{q:900,u:"g"}, item:"beef chuck", note:"cubed 1.5 in"},
+    {id:"onion",  qty:1, unit:"",     metric:{q:1,u:""},    item:"onion", note:"diced"},
+    {id:"broth",  qty:4, unit:"cup",  metric:{q:950,u:"ml"},item:"bone broth", note:"not vegetable broth"},
+    {id:"salt",   qty:0, unit:"",     metric:{q:0,u:""},    item:"salt and pepper", note:"taste again at the end"},
+    {id:"carrot", qty:2, unit:"",     metric:{q:2,u:""},    item:"carrots", note:"sliced"},
+    {id:"potato", qty:4, unit:"",     metric:{q:4,u:""},    item:"potatoes", note:"white, quartered — not sweet"},
+    {id:"peas",   qty:0, unit:"",     metric:{q:0,u:""},    item:"frozen peas", note:"optional, small handful"},
+    {id:"gel",    qty:1, unit:"tbsp", metric:{q:9,u:"g"},   item:"gelatin", note:"never a flour roux"}
+  ],
+  stages: [
+    {name:"brown the beef, in batches", dur:600,  hint:"then set it aside", enters:["fat","beef"]},
+    {name:"sauté the onion", dur:300, hint:"in the same fat", enters:["onion"]},
+    {name:"beef back in, broth, simmer covered", dur:5400, hint:"90 min · low", enters:["broth","salt"]},
+    {name:"carrots and potatoes in", dur:1800, hint:"30 min more", enters:["carrot","potato"]},
+    {name:"peas, then thicken with gelatin", dur:300, hint:"whisk it into the hot broth", enters:["peas","gel"]}
+  ]
+};
+
+let serves=4, units="us", stage=-1, remaining=0, tick=null;
+const FR=[[.125,"⅛"],[.25,"¼"],[.333,"⅓"],[.375,"⅜"],[.5,"½"],[.625,"⅝"],[.667,"⅔"],[.75,"¾"],[.875,"⅞"]];
+function pretty(n){
+  const w=Math.floor(n+1e-9), r=n-w;
+  for(const [v,g] of FR) if(Math.abs(r-v)<.04) return (w?w:"")+g;
+  return String(Math.round(n*100)/100);
+}
+function amount(ing){
+  const k=serves/RECIPE.baseServes;
+  if(units==="metric"){ const q=ing.metric.q*k; return q? Math.round(q)+(ing.metric.u?" "+ing.metric.u:"") : ""; }
+  const q=ing.qty*k; return q? pretty(q)+(ing.unit?" "+ing.unit:"") : "";
+}
+function fmt(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+/* band[i] = {start,end} row indices for stage i, derived from `enters` */
+function bands(){
+  const idx={}; RECIPE.ingredients.forEach((g,i)=>idx[g.id]=i);
+  return RECIPE.stages.map(s=>{
+    const rows=s.enters.map(id=>idx[id]).sort((a,b)=>a-b);
+    return {start:rows[0], end:rows[rows.length-1]};
+  });
+}
+
+function render(){
+  document.getElementById("setup").textContent=RECIPE.setup;
+  const B=bands(), S=RECIPE.stages, grid=document.getElementById("grid");
+  grid.innerHTML="";
+
+  RECIPE.ingredients.forEach((ing,r)=>{
+    const tr=document.createElement("tr");
+
+    const inBand = stage>=0 && r>=B[stage].start && r<=B[stage].end;
+    const spent  = stage>=0 && r < B[stage].start;
+    const td=document.createElement("td");
+    td.className="ing"+(inBand?" lit":"")+(spent?" spent":"");
+    const a=amount(ing);
+    td.innerHTML=(a?`<span class="q">${a}</span> `:"")+ing.item+(ing.note?` <span class="n">— ${ing.note}</span>`:"");
+    tr.appendChild(td);
+
+    S.forEach((s,j)=>{
+      if(r>B[j].start && r<=B[j].end) return;      // covered by the rowspan above
+      const cell=document.createElement("td");
+      if(r===B[j].start){
+        cell.rowSpan=B[j].end-B[j].start+1;
+        let c="cell";
+        if(stage>=0){ if(j<stage) c+=" done"; else if(j===stage) c+=" active"; }
+        cell.className=c;
+        cell.innerHTML=`<span class="cn">${s.name}</span><span class="cd">${s.hint}</span>`;
+      } else cell.className="empty";
+      tr.appendChild(cell);
+    });
+    grid.appendChild(tr);
+  });
+
+  const bar=document.getElementById("stagebar");
+  if(stage>=0){
+    bar.classList.add("on");
+    document.getElementById("stageCount").textContent=`STAGE ${stage+1} OF ${S.length}`;
+    const n=S[stage].name;
+    document.getElementById("stageName").textContent=n.charAt(0).toUpperCase()+n.slice(1);
+    document.getElementById("timer").textContent=S[stage].dur?fmt(Math.max(0,remaining)):"—";
+  } else bar.classList.remove("on");
+}
+
+function goto(i){
+  const S=RECIPE.stages;
+  stage=Math.max(0,Math.min(S.length-1,i));
+  remaining=S[stage].dur; clearInterval(tick);
+  if(remaining>0) tick=setInterval(()=>{
+    remaining--; document.getElementById("timer").textContent=fmt(Math.max(0,remaining));
+    if(remaining<=0) clearInterval(tick);
+  },1000);
+  render();
+}
+
+document.getElementById("segServes").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  serves=+b.dataset.s;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+document.getElementById("segUnits").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  units=b.dataset.u;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+document.getElementById("btnCook").addEventListener("click",()=>goto(0));
+document.getElementById("btnBack").addEventListener("click",()=>goto(stage-1));
+document.getElementById("btnNext").addEventListener("click",()=>goto(stage+1));
+document.getElementById("btnExit").addEventListener("click",()=>{clearInterval(tick);stage=-1;render();});
+render();
+</script>
+</body>
+</html>
