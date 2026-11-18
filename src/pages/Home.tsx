@@ -27,7 +27,9 @@ export function Home() {
           <div>
             <div className="flex flex-wrap gap-2">
               <AccentChip accent="yellow">{recipes.length} recipes &amp; counting</AccentChip>
-              <AccentChip accent="red">The book is coming</AccentChip>
+              <Link to="/book">
+                <AccentChip accent="red">The 348-Page Book · Free Chapter →</AccentChip>
+              </Link>
             </div>
             <h1 className="mt-5 font-display text-5xl font-black leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-7xl">
               Yes, you can
@@ -61,7 +63,7 @@ export function Home() {
                 to="/book"
                 className="rounded-full border-2 border-ink bg-paper px-6 py-3 font-display text-base font-bold text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5 hover:shadow-hard"
               >
-                About the book
+                Explore the book &amp; prints
               </Link>
             </div>
           </div>
@@ -142,24 +144,54 @@ export function Home() {
         </Container>
       </section>
 
-      {/* Book teaser */}
+      {/* Book + Print Shop Showcase */}
       <section className="border-y-2 border-ink bg-ink text-paper">
-        <Container className="grid gap-8 py-16 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <AccentChip accent="yellow">Coming soon</AccentChip>
-            <h2 className="mt-4 font-display text-3xl font-black sm:text-4xl">The Ray Peat Diet — the book</h2>
-            <p className="mt-4 max-w-xl font-serif text-lg leading-relaxed text-paper/85">
-              Ray Peat, in his own words — compiled and edited by Charlie Deist. The same
-              encyclopedia behind this site, re-voiced as a single sustained read: what to eat,
-              why it works, and what to leave out.
-            </p>
-          </div>
+        <Container className="grid gap-10 py-16 lg:grid-cols-[240px_1fr] lg:items-center">
           <Link
             to="/book"
-            className="whitespace-nowrap rounded-full border-2 border-paper bg-yellow px-6 py-3 text-center font-display font-bold text-ink shadow-hard transition-transform hover:-translate-y-0.5"
+            className="mx-auto block w-52 overflow-hidden rounded-xl border-2 border-paper bg-paper shadow-hard transition-transform hover:-translate-y-1 sm:w-60"
           >
-            Get the details →
+            <img
+              src="/book/cover-front.jpg"
+              alt="Cover of The Elusive Quest for the Ray Peat Diet"
+              className="aspect-[2/3] w-full object-cover"
+            />
           </Link>
+
+          <div>
+            <div className="flex flex-wrap gap-2">
+              <AccentChip accent="yellow">First Edition · 348 Pages</AccentChip>
+              <span className="inline-flex items-center rounded-full border-2 border-paper/40 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wide text-paper/80">
+                Paperback $24.95 · Hardcover $34.95
+              </span>
+            </div>
+            <h2 className="mt-4 font-display text-3xl font-black text-paper sm:text-4xl">
+              The Elusive Quest for the Ray Peat Diet
+            </h2>
+            <p className="mt-1 font-serif text-lg italic text-yellow">
+              A Guide to Food, Energy, and Vitality in His Own Words
+            </p>
+            <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-paper/85">
+              Compiled and edited by Charlie Deist from fifty years of primary newsletters,
+              correspondence, and transcripts—with 346 numbered source notes. Read the Coffee
+              chapter free today or grab the 18×24 metabolic wall charts and Descartes woodcuts in
+              the companion Print Shop.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/book"
+                className="rounded-full border-2 border-paper bg-yellow px-6 py-3 font-display font-bold text-ink shadow-hard transition-transform hover:-translate-y-0.5"
+              >
+                Explore Book &amp; Read Coffee Free →
+              </Link>
+              <Link
+                to="/merch"
+                className="rounded-full border-2 border-paper bg-transparent px-6 py-3 font-display font-bold text-paper transition-colors hover:bg-paper hover:text-ink"
+              >
+                Browse 18×24 Print Shop →
+              </Link>
+            </div>
+          </div>
         </Container>
       </section>
     </div>

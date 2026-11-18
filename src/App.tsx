@@ -6,6 +6,8 @@ import { Home } from "@/pages/Home";
 import { Recipes } from "@/pages/Recipes";
 import { Detail } from "@/pages/Detail";
 import { Book } from "@/pages/Book";
+import { Merch } from "@/pages/Merch";
+import { Methodology } from "@/pages/Methodology";
 import { Sources } from "@/pages/Sources";
 
 function ScrollToTop() {
@@ -28,6 +30,8 @@ function App() {
             <Route path="/recipes" element={<Recipes />} />
             <Route path="/recipes/:id" element={<Detail />} />
             <Route path="/book" element={<Book />} />
+            <Route path="/merch" element={<Merch />} />
+            <Route path="/methodology" element={<Methodology />} />
             <Route path="/sources" element={<Sources />} />
           </Routes>
         </main>
